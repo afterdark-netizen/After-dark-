@@ -11,15 +11,16 @@ export default function Home() {
         <a className="wordmark" href="#">AFTER<span>DARK</span></a>
         <a className="nav-link" href="#platform">THE PLATFORM <span>↗</span></a>
       </nav>
-
       <section className="hero">
+        <div className="brand-art">
+          <img src="/afterdark-hero.webp" alt="AFTERDARK crowned emblem in crimson and silver" />
+        </div>
         <div className="eyebrow"><span className="pulse" /> 18+ · ADULTS ONLY</div>
         <h1>YOUR NIGHT.<br /><em>YOUR</em> AFTER<br />DARK.</h1>
         <p className="hero-copy">A premium destination for adult creators and their audiences. Discover exclusive content, follow the people you love, and make your after-dark experience your own.</p>
         <a className="cta" href="#platform">EXPLORE THE PLATFORM <span>↗</span></a>
         <div className="hero-bottom"><span>CONSENT. PRIVACY. RESPECT.</span><span>EST. 2026</span></div>
       </section>
-
       <section className="about" id="platform">
         <div className="section-kicker">01 / THE EXPERIENCE</div>
         <div>
@@ -36,7 +37,6 @@ export default function Home() {
           <p className="about-copy">Adults only. Creator participation and all content must be lawful, consensual, and shared by people who have the rights to publish it.</p>
         </div>
       </section>
-
       <footer><a className="wordmark" href="#">AFTER<span>DARK</span></a><span>18+ ONLY · CONSENT FIRST</span><span>© 2026</span></footer>
     </main>
   );
