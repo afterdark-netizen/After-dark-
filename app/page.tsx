@@ -1,7 +1,7 @@
 const features = [
-  { number: "01", title: "Discover", text: "Find fresh ideas, independent creators, and work worth spending time with." },
-  { number: "02", title: "Create", text: "Build a profile and share your stories, audio, and visual projects." },
-  { number: "03", title: "Connect", text: "Meet a thoughtful community built around creativity and respect." },
+  { number: "01", title: "Discover", text: "Explore adult creators, browse their profiles, and find content that matches your interests." },
+  { number: "02", title: "Subscribe", text: "Support creators directly and unlock exclusive members-only posts and experiences." },
+  { number: "03", title: "Connect", text: "Join an adults-only community built around consent, privacy, and respect." },
 ];
 
 export default function Home() {
@@ -9,22 +9,22 @@ export default function Home() {
     <main>
       <nav className="nav">
         <a className="wordmark" href="#">AFTER<span>DARK</span></a>
-        <a className="nav-link" href="#about">THE PLATFORM <span>↗</span></a>
+        <a className="nav-link" href="#platform">THE PLATFORM <span>↗</span></a>
       </nav>
 
       <section className="hero">
-        <div className="eyebrow"><span className="pulse" /> A NEW CREATIVE SPACE</div>
-        <h1>MAKE THE<br /><em>NIGHT</em> YOURS.</h1>
-        <p className="hero-copy">A home for bold ideas, original stories, sound, and visual culture. Discover work. Share your vision. Find your people.</p>
-        <a className="cta" href="#about">EXPLORE THE VISION <span>↗</span></a>
-        <div className="hero-bottom"><span>INDEPENDENT BY DESIGN</span><span>EST. 2026</span></div>
+        <div className="eyebrow"><span className="pulse" /> 18+ · ADULTS ONLY</div>
+        <h1>YOUR NIGHT.<br /><em>YOUR</em> AFTER<br />DARK.</h1>
+        <p className="hero-copy">A premium destination for adult creators and their audiences. Discover exclusive content, follow the people you love, and make your after-dark experience your own.</p>
+        <a className="cta" href="#platform">EXPLORE THE PLATFORM <span>↗</span></a>
+        <div className="hero-bottom"><span>CONSENT. PRIVACY. RESPECT.</span><span>EST. 2026</span></div>
       </section>
 
-      <section className="about" id="about">
-        <div className="section-kicker">01 / THE IDEA</div>
+      <section className="about" id="platform">
+        <div className="section-kicker">01 / THE EXPERIENCE</div>
         <div>
-          <h2>THE INTERNET<br />NEEDS MORE <em>SOUL.</em></h2>
-          <p className="about-copy">AFTER DARK is being built as a creator-first destination for thoughtful, non-explicit media and community. A clean stage for creativity, with safety and respect at its core.</p>
+          <h2>MADE FOR<br />THE <em>AFTER HOURS.</em></h2>
+          <p className="about-copy">AFTER DARK is an adults-only platform connecting consenting adult creators with their audiences. Discover creator pages, explore premium memberships, and enjoy a space where privacy, clear consent, and respect come first.</p>
           <div className="features">
             {features.map((feature) => (
               <article className="feature" key={feature.number}>
@@ -33,10 +33,11 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <p className="about-copy">Adults only. Creator participation and all content must be lawful, consensual, and shared by people who have the rights to publish it.</p>
         </div>
       </section>
 
-      <footer><a className="wordmark" href="#">AFTER<span>DARK</span></a><span>BUILDING A BETTER CREATIVE SPACE.</span><span>© 2026</span></footer>
+      <footer><a className="wordmark" href="#">AFTER<span>DARK</span></a><span>18+ ONLY · CONSENT FIRST</span><span>© 2026</span></footer>
     </main>
   );
 }
