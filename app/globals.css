@@ -7,3 +7,27 @@
 .about,.creator-band{padding:120px 12vw;display:grid;grid-template-columns:1fr 2fr;gap:50px;border-top:1px solid var(--line);background:var(--panel)}.section-kicker{color:var(--gold)}h2{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.07em;margin:0 0 28px}.about-copy{max-width:620px;color:var(--muted);line-height:1.9;font-size:15px}.show-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:55px}.show-card{min-width:0;border:1px solid var(--line);background:#0b0b0b}.show-art{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#443421,#191511 50%,#0b0b0b 78%)}.show-card:nth-child(2) .show-art{background:radial-gradient(circle at 50% 45%,#343b45,#17191e 52%,#0b0b0b 80%)}.show-card:nth-child(3) .show-art{background:radial-gradient(circle at 50% 45%,#3e2c3b,#1a121b 52%,#0b0b0b 80%)}.show-art i{font:italic 100px Georgia,serif;color:rgba(226,195,139,.78)}.show-art span,.show-art small{position:absolute;font:10px 'DM Mono',monospace;color:#b4a58d;letter-spacing:.12em}.show-art span{top:14px;left:14px}.show-art small{bottom:14px;left:14px}.show-meta{padding:18px}.show-meta>span{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--gold)}.show-meta h3{margin:12px 0 6px;font-size:18px;letter-spacing:.04em}.show-meta p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.creator-band{background:#0b0b0b}.creator-band .cta{margin-top:18px}footer{padding:30px 7vw;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line)}
 .subpage{min-height:75vh;padding:90px 12vw}.subpage h1{font-size:clamp(48px,8vw,100px)}.subpage .about-copy{max-width:650px}.panel{max-width:760px;margin-top:40px;padding:28px;border:1px solid var(--line);background:var(--panel)}.panel h2{font-size:28px}.status{display:inline-block;padding:8px 11px;border:1px solid #75613f;color:var(--gold);font:10px 'DM Mono',monospace;letter-spacing:.1em}.panel li{color:var(--muted);line-height:2}
 @media(max-width:700px){.nav{height:68px;padding:0 6vw}.nav-actions{gap:14px}.nav-link{font-size:9px}.hero{height:calc(90svh - 68px);min-height:620px;padding:90px 7vw 60px;background-position:58% center}.hero:before{background:linear-gradient(90deg,rgba(4,4,6,.94),rgba(4,4,6,.58) 62%,rgba(4,4,6,.24)),linear-gradient(0deg,rgba(4,4,6,.78),transparent 45%)}.hero-bottom{left:7vw;right:7vw}.about,.creator-band{padding:80px 7vw;grid-template-columns:1fr;gap:30px}.show-grid{grid-template-columns:1fr}.show-art{height:220px}footer{padding:26px 7vw;flex-wrap:wrap}footer>span{font-size:9px}.hero-actions{align-items:flex-start;flex-direction:column;gap:0}.subpage{padding:70px 7vw}}
+
+/* AFTERDARK original crimson-and-silver identity */
+:root{--bg:#050505;--panel:#0b090a;--text:#f2f0f2;--muted:#aaa1a5;--gold:#d20a25;--line:#302126}
+.hero{height:auto;min-height:0;max-height:none;padding:30px 12vw 76px;background:radial-gradient(ellipse at 50% 10%,rgba(100,0,18,.22),transparent 52%),#050505}
+.hero:before{content:none}
+.brand-art{width:100%;display:flex;justify-content:center;margin:0 auto 26px}
+.brand-art img{display:block;width:min(100%,850px);max-height:430px;object-fit:contain;filter:drop-shadow(0 14px 42px rgba(180,0,28,.16))}
+h1 em,h2 em{color:#d20a25}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feature{display:flex;gap:18px;padding:24px 18px 24px 0;border-right:1px solid var(--line)}
+.feature:not(:first-child){padding-left:18px}
+.feature:last-child{border-right:0}
+.feature>span{font:11px 'DM Mono',monospace;color:var(--gold)}
+.feature h3{margin:0 0 10px;font-size:17px;letter-spacing:.02em}
+.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+@media(max-width:700px){
+  .hero{height:auto;min-height:0;padding:22px 7vw 70px}
+  .brand-art{margin-bottom:20px}
+  .brand-art img{max-height:260px}
+  h1{font-size:clamp(54px,15vw,90px)}
+  .features{grid-template-columns:1fr}
+  .feature,.feature:not(:first-child){padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .feature:last-child{border-bottom:0}
+}
