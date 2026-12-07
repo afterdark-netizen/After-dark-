@@ -1,21 +1,9 @@
-export default function UploadPage() {
-  return (
-    <main>
-      <nav className="nav"><a className="wordmark" href="/">AFTER<span>DARK</span></a><div className="nav-actions"><a className="nav-link" href="/explore">EXPLORE ↗</a><a className="nav-link" href="/studio">CREATOR STUDIO ↗</a></div></nav>
-      <section className="subpage">
-        <div className="eyebrow"><span className="pulse" /> CREATOR PUBLISHING</div>
-        <h1>YOUR NEXT<br /><em>RELEASE.</em></h1>
-        <p className="about-copy">A dedicated publishing path for original cartoons, animation episodes, and short films.</p>
-        <div className="panel">
-          <span className="status">UPLOADS NOT YET ENABLED</span>
-          <h2>Video publishing setup</h2>
-          <p className="about-copy">This page is ready for the upload workflow, but the platform is not yet connected to creator sign-in or private video storage. The upload endpoint deliberately rejects requests until those protections are configured.</p>
-          <ul><li>Creator authentication and ownership checks</li><li>Private video storage with expiring upload links</li><li>MP4 / WebM / MOV validation and file-size limits</li><li>Processing, thumbnail generation, and playback delivery</li><li>Draft review, copyright reporting, and takedowns</li></ul>
-          <p className="about-copy">Your videos are not sent anywhere from this page. Keep your originals backed up on your device until publishing is enabled.</p>
-          <a className="cta" href="/studio">BACK TO CREATOR STUDIO <span>↗</span></a>
-        </div>
-      </section>
-      <footer><a className="wordmark" href="/">AFTER<span>DARK</span></a><span>ORIGINAL STORIES. BOLD IMAGINATION.</span><span>© 2026</span></footer>
-    </main>
-  );
+"use client";
+import Link from "next/link";
+import {FormEvent,useState} from "react";
+import {createClient} from "@/lib/supabase/client";
+export default function UploadPage(){
+ const [file,setFile]=useState<File|null>(null),[rights,setRights]=useState(false),[nonExplicit,setNonExplicit]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ async function submit(e:FormEvent){e.preventDefault();if(!file)return;setBusy(true);setMessage("Preparing secure upload…");try{const s=createClient();const {data:{user}}=await s.auth.getUser();if(!user){location.href="/login";return;}const r=await fetch("/api/uploads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fileName:file.name,contentType:file.type,size:file.size,rightsConfirmed:rights,nonExplicitConfirmed:nonExplicit})});const p=await r.json();if(!r.ok)throw new Error(p.message||p.error||"Upload could not be prepared.");const {error}=await s.storage.from(p.bucket).uploadToSignedUrl(p.path,p.token,file,{contentType:file.type,upsert:false});if(error)throw error;setMessage("Upload received in private storage. It is not published yet and requires review.");}catch(e){setMessage(e instanceof Error?e.message:"Upload failed.");}finally{setBusy(false);}}
+ return <main><nav className="nav"><Link className="wordmark" href="/">AFTER<span>DARK</span></Link><Link className="nav-link" href="/studio">CREATOR STUDIO ↗</Link></nav><section className="subpage"><div className="eyebrow">CREATOR PUBLISHING</div><h1>YOUR NEXT<br/><em>RELEASE.</em></h1><p className="about-copy">Upload original cartoons, animation episodes and short films to your private creator workspace.</p><div className="panel"><span className="status">PRIVATE UPLOAD · REVIEW REQUIRED</span><form className="auth-form" onSubmit={submit}><label>VIDEO FILE<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e=>setFile(e.target.files?.[0]||null)} required/></label><p className="about-copy">MP4, WebM or MOV. Maximum 250 MB per file.</p><label className="checkline"><input type="checkbox" checked={rights} onChange={e=>setRights(e.target.checked)} required/> I own this work or have permission to publish it.</label><label className="checkline"><input type="checkbox" checked={nonExplicit} onChange={e=>setNonExplicit(e.target.checked)} required/> This is non-explicit creative work and follows platform rules.</label><button className="cta" disabled={busy||!file}>{busy?"UPLOADING…":"UPLOAD PRIVATELY ↗"}</button></form>{message&&<p className="form-message" role="status">{message}</p>}</div></section></main>;
 }
