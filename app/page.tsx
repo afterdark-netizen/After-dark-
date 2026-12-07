@@ -17,7 +17,6 @@ export default function Home() {
         <h1>MAKE THE<br /><em>NIGHT</em> YOURS.</h1>
         <p className="hero-copy">A home for bold ideas, original stories, sound, and visual culture. Discover work. Share your vision. Find your people.</p>
         <a className="cta" href="#about">EXPLORE THE VISION <span>↗</span></a>
-        <div className="hero-mark" aria-hidden="true">AD<span>.</span></div>
         <div className="hero-bottom"><span>INDEPENDENT BY DESIGN</span><span>EST. 2026</span></div>
       </section>
 
