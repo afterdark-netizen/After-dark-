@@ -1,20 +1,4 @@
-export default function StudioPage() {
-  return (
-    <main>
-      <nav className="nav"><a className="wordmark" href="/">AFTER<span>DARK</span></a><div className="nav-actions"><a className="nav-link" href="/explore">EXPLORE ↗</a><a className="nav-link" href="/studio">CREATOR STUDIO</a></div></nav>
-      <section className="subpage">
-        <div className="eyebrow"><span className="pulse" /> CREATOR SPACE</div>
-        <h1>BUILD YOUR<br /><em>UNIVERSE.</em></h1>
-        <p className="about-copy">Your creative headquarters for cartoon series, animated shorts, character art, and original worlds.</p>
-        <div className="panel">
-          <span className="status">CREATOR WORKSPACE · SETUP IN PROGRESS</span>
-          <h2>Creator studio</h2>
-          <p className="about-copy">Prepare your cartoon releases and creator profile. Secure account sign-in and private media storage are the remaining foundations before publishing can go live.</p>
-          <ul><li>Creator profile and portfolio</li><li>Cartoon and animation publishing workflow</li><li>Drafts, review status, and release management</li><li>Copyright and community reporting tools</li></ul>
-          <a className="cta" href="/studio/upload">OPEN VIDEO PUBLISHING SETUP <span>↗</span></a>
-        </div>
-      </section>
-      <footer><a className="wordmark" href="/">AFTER<span>DARK</span></a><span>CREATE WITHOUT LIMITS</span><span>© 2026</span></footer>
-    </main>
-  );
-}
+import Link from "next/link";
+import {createClient} from "@/lib/supabase/server";
+import {redirect} from "next/navigation";
+export default async function StudioPage(){const s=await createClient();if(!s)return <main className="subpage"><h1>CREATOR<br/><em>STUDIO.</em></h1><p className="about-copy">Connect Supabase authentication to open your creator workspace.</p><Link className="cta" href="/signup">CREATE ACCOUNT ↗</Link></main>;const {data:{user}}=await s.auth.getUser();if(!user)redirect("/login");return <main><nav className="nav"><Link className="wordmark" href="/">AFTER<span>DARK</span></Link><Link className="nav-link" href="/account">ACCOUNT ↗</Link></nav><section className="subpage"><div className="eyebrow">CREATOR SPACE</div><h1>BUILD YOUR<br/><em>UNIVERSE.</em></h1><p className="about-copy">Your creative headquarters for cartoon series, animated shorts, character art, and original worlds.</p><div className="panel"><span className="status">SIGNED IN · CREATOR WORKSPACE</span><h2>Creator studio</h2><p className="about-copy">Manage your creator identity and prepare original work for review.</p><div className="account-actions"><Link className="cta" href="/profile">EDIT CREATOR PROFILE ↗</Link><Link className="cta" href="/studio/upload">UPLOAD A VIDEO ↗</Link></div></div></section></main>}
