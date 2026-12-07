@@ -1,28 +1,27 @@
 # Project After Dark
 
-Dark-luxury creator platform foundation built with Next.js, TypeScript, and PostgreSQL.
+A dark-luxury home for original cartoons, animation, short films, character art, and independent creators.
 
 ## Stack
 - Next.js App Router
-- Node.js route handlers
-- PostgreSQL
-- Prisma ORM
+- React and TypeScript
+- PostgreSQL and Prisma data model
 
 ## Local setup
 1. Install Node.js 20 or newer.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env.local` and set a private PostgreSQL connection string.
 4. Run `npm run db:generate`.
-5. Run `npm run db:push` to create the development schema.
+5. Run `npm run db:push` for a development database.
 6. Run `npm run dev`.
 
-## Current status
-- Dark-luxury landing page: scaffolded.
-- PostgreSQL data model: scaffolded.
-- API health endpoint: available at `/api/health`.
-- Media submission endpoint: intentionally disabled (HTTP 503).
+## Routes
+- `/` Home
+- `/explore` Discovery catalogue
+- `/studio` Creator studio foundation
+- `/api/health` Service configuration status
 
-## Upload safety
-Media uploads must not be enabled until authentication, independent adult-age verification, documented consent for every person depicted, rights checks, moderation, reporting, and takedown procedures are implemented and tested. See [video safety requirements](docs/video-safety.md).
+## Before real publishing
+The interface and data model are a foundation, not a live upload service. Before accepting videos, configure authentication, private object storage, signed uploads, file-type and size validation, malware scanning, copyright reporting, moderation, backups, and takedown procedures. Never store video files in this public GitHub repository.
 
-Never commit `.env.local`, passwords, API keys, private identity documents, or signed upload URLs.
+Never commit `.env.local`, passwords, API keys, private documents, or signed upload URLs.
