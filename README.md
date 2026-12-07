@@ -7,6 +7,14 @@ A dark-luxury home for original cartoons, animation, short films, character art,
 - React and TypeScript
 - PostgreSQL and Prisma data model
 
+## Routes
+- `/` Home
+- `/explore` Discovery catalogue
+- `/studio` Creator workspace
+- `/studio/upload` Video publishing setup
+- `/api/health` Service configuration status
+- `POST /api/uploads` Closed until secure publishing prerequisites are configured
+
 ## Local setup
 1. Install Node.js 20 or newer.
 2. Run `npm install`.
@@ -15,13 +23,9 @@ A dark-luxury home for original cartoons, animation, short films, character art,
 5. Run `npm run db:push` for a development database.
 6. Run `npm run dev`.
 
-## Routes
-- `/` Home
-- `/explore` Discovery catalogue
-- `/studio` Creator studio foundation
-- `/api/health` Service configuration status
+## Publishing readiness
+The publishing screen and API boundary are in place, but uploads are deliberately disabled. Before accepting videos, configure authenticated creator sessions, private object storage, short-lived signed upload and playback URLs, strict file validation, malware scanning, moderation, copyright reporting, backups, and takedown procedures.
 
-## Before real publishing
-The interface and data model are a foundation, not a live upload service. Before accepting videos, configure authentication, private object storage, signed uploads, file-type and size validation, malware scanning, copyright reporting, moderation, backups, and takedown procedures. Never store video files in this public GitHub repository.
+The health endpoint checks whether the database and storage environment variables exist. It does not claim authentication or publishing are ready. Never store video files in this public GitHub repository.
 
 Never commit `.env.local`, passwords, API keys, private documents, or signed upload URLs.
