@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 
-export const runtime = "nodejs";
-
 export async function GET() {
   return NextResponse.json({
-    name: "After Dark API",
+    name: "After Dark",
     status: "ok",
-    uploadsEnabled: false,
-    message: "Media submissions remain disabled until authentication, adult verification, consent review, and moderation are configured.",
+    platform: "independent animation and creative publishing",
+    authenticationConfigured: false,
+    mediaStorageConfigured: false,
+    publishingEnabled: false,
+    message: "The public experience is online. Creator accounts and media publishing require secure service configuration."
   });
 }
